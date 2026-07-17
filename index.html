@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Naiyma -</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { height: 100%; overflow: hidden; font-family: 'Montserrat', sans-serif; background-color: #050505; }
+        body { background: linear-gradient(-45deg, #0f0f0f, #2a0b1e, #1a0f2b, #0f0f0f); background-size: 400% 400%; animation: gradientBG 15s ease infinite; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        
+        .screen { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hidden { opacity: 0; transform: scale(0.95); pointer-events: none; }
+        #start-overlay { z-index: 10000; background: rgba(0,0,0,0.95); }
+        
+        .glass-card { padding: 40px; width: 90%; max-width: 450px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(40px); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        .dash-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 15px !important; margin-top: 25px !important; width: 100% !important; }
+        .dash-item { padding: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); border-radius: 15px; color: white; cursor: pointer; text-align: center; font-size: 0.8rem; transition: 0.3s; }
+        
+        .premium-heading { font-family: 'Playfair Display', serif; color: #d4af37; font-size: 2.2rem; margin-bottom: 20px; font-style: italic; }
+        .ripple-btn { margin: 10px; padding: 15px 30px; background: #d4af37; border: none; color: #000; border-radius: 50px; cursor: pointer; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .ripple-btn:disabled { background: #555; cursor: not-allowed; }
+        
+        .input-field { padding: 15px; margin: 10px 0; width: 85%; border-radius: 20px; border: 1px solid #d4af37; background: transparent; color: white; text-align: center; }
+        #no-btn { position: absolute; transition: 0.2s; }
+        
+        .couple-container { display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 20px; }
+        .person { width: 40px; height: 80px; background: white; border-radius: 20px; animation: dance 1s infinite alternate; }
+        @keyframes dance { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+        
+        .env-wrapper { width: 220px; height: 160px; background: #b82c2c; cursor: pointer; position: relative; z-index: 10; margin: 20px auto; }
+        .flap { position: absolute; top: 0; border-left: 110px solid transparent; border-right: 110px solid transparent; border-top: 90px solid #a32727; transition: 0.9s; transform-origin: top; z-index: 10; }
+        .letter { position: absolute; width: 300px; height: 350px; background: white; color: black; padding: 30px; top: 0; left: -40px; font-family: 'Courier New', monospace; box-shadow: 0 0 30px rgba(0,0,0,0.6); transform-origin: top; transform: rotateX(-90deg); transition: 1.2s; opacity: 0; z-index: 20; overflow-y: auto; text-align: left; font-size: 0.9rem; line-height: 1.5; }
+        
+        .viewer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); display: none; align-items: center; justify-content: center; z-index: 9999; }
+        .viewer.active { display: flex; }
+        .viewer img { max-width: 90%; max-height: 80%; }
+        
+        .heart { position: absolute; z-index: 1000; pointer-events: none; opacity: 0.6; color: #ff6ec4; font-size: 24px; animation: floatUp 6s linear forwards; }
+        .sparkle { position: absolute; z-index: 1000; pointer-events: none; opacity: 0.8; width: 8px; height: 8px; background: #fff; border-radius: 50%; animation: floatUp 4s linear forwards; }
+        @keyframes floatUp { 0% { transform: translateY(100vh); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-20vh); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <!-- Soft Romantic Piano Music -->
+        <source src="https://www.bensound.com/bensound-music/bensound-lovepiano.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-overlay" class="screen">
+        <button class="ripple-btn" onclick="playMusic()">ENTER HERE ❤️</button>
+    </div>
+
+    <div id="loader" class="screen hidden">
+        <div class="glass-card">
+            <h1 class="premium-heading">Naiyma's Surprise</h1>
+            <div id="progress" style="height: 5px; background: #d4af37; width: 0%; margin-top: 20px; border-radius: 5px;"></div>
+        </div>
+    </div>
+    
+    <div id="page1" class="screen hidden">
+        <div class="premium-heading">Hello my girl,</div>
+        <div style="color: #d4af37; font-size: 4rem; font-weight: 800;">Naiyma Khan</div>
+        <button class="ripple-btn" onclick="switchPage('page1', 'page2')">START</button>
+    </div>
+    
+    <div id="page2" class="screen hidden">
+        <div class="glass-card">
+            <h2 class="premium-heading">Verification</h2>
+            <p id="question" style="color:white; margin-bottom: 20px;"></p>
+            <input type="number" id="mathAns" class="input-field" placeholder="Enter Answer">
+            <button class="ripple-btn" onclick="checkMath()">VERIFY</button>
+        </div>
+    </div>
+    
+    <div id="ask-page" class="screen hidden">
+        <div class="glass-card">
+            <h2 class="premium-heading">Hey my cutie pie, do you want to see something?</h2>
+            <button class="ripple-btn" onclick="switchPage('ask-page', 'page3')">YES ❤️</button>
+            <button id="no-btn" class="ripple-btn" onmouseover="moveNo()" onclick="alert('Are you seriously 😣? Go back and see what is for you!')">NO 🙈</button>
+        </div>
+    </div>
+    
+    <div id="page3" class="screen hidden">
+        <div class="glass-card">
+            <h2 class="premium-heading">Login</h2>
+            <input type="text" id="username" class="input-field" placeholder="Username">
+            <input type="password" id="password" class="input-field" placeholder="Password">
+            <button class="ripple-btn" onclick="checkLogin()">LOGIN</button>
+        </div>
+    </div>
+    
+    <div id="dashboard" class="screen hidden">
+        <div class="glass-card">
+            <h2 class="premium-heading">Dashboard</h2>
+            <div class="dash-grid">
+                <div class="dash-item" onclick="visit(0); switchPage('dashboard', 'env-page')">💌<br>Envelope</div>
+                <div class="dash-item" onclick="visit(1); switchPage('dashboard', 'gallery-page')">📸<br>Albums</div>
+                <div class="dash-item" onclick="visit(2); switchPage('dashboard', 'music-page')">🎵<br>Music</div>
+                <div class="dash-item" onclick="visit(3); switchPage('dashboard', 'surprise-page')" style="border-color: #ff6ec4;">🎁<br>Surprise</div>
+            </div>
+            <button id="next-btn" class="ripple-btn" disabled onclick="switchPage('dashboard', 'final-msg-page')">NEXT ➡️</button>
+        </div>
+    </div>
+    
+    <div id="env-page" class="screen hidden">
+        <div class="env-wrapper" onclick="openEnvelope()" id="env">
+            <div class="flap" id="flap"></div>
+            <div class="letter" id="letter-content"></div>
+        </div>
+        <button class="ripple-btn" onclick="switchPage('env-page', 'dashboard')">BACK</button>
+    </div>
+    
+    <div id="gallery-page" class="screen hidden">
+        <div class="glass-card">
+            <h2 class="premium-heading">Albums</h2>
+            <div class="dash-grid" style="grid-template-columns: repeat(3, 1fr) !important;">
+                <div class="dash-item" onclick="openViewer('12089.png')">1</div>
+                <div class="dash-item" onclick="openViewer('12088.jpg')">2</div>
+                <div class="dash-item" onclick="openViewer('12090.jpg')">3</div>
+                <div class="dash-item" onclick="openViewer('12091.jpg')">4</div>
+                <div class="dash-item" onclick="openViewer('12094.jpg')">5</div>
+                <div class="dash-item" onclick="openViewer('12095.jpg')">6</div>
+                <div class="dash-item" onclick="openViewer('12093.jpg')">7</div>
+                <div class="dash-item" onclick="openViewer('12092.png')">8</div>
+                <div class="dash-item" onclick="openViewer('12096.png')">9</div>
+                <div class="dash-item" onclick="openViewer('12097.jpg')">10</div>
+            </div>
+            <button class="ripple-btn" onclick="switchPage('gallery-page', 'dashboard')">BACK</button>
+        </div>
+    </div>
+    
+    <div id="music-page" class="screen hidden">
+        <div class="glass-card">
+            <h2 class="premium-heading">My Music</h2>
+            <a href="https://youtu.be/bUVA8LLBaR4" target="_blank" class="ripple-btn" style="text-decoration:none; display:inline-block;">PLAY YOUTUBE</a>
+            <br><button class="ripple-btn" onclick="switchPage('music-page', 'dashboard')">BACK</button>
+        </div>
+    </div>
+    
+    <div id="surprise-page" class="screen hidden">
+        <div class="glass-card">
+            <h2 class="premium-heading">Surprise!</h2>
+            <p style="color:white; margin-bottom: 20px;">You are the best thing that ever happened to me, Naiyma.</p>
+            <button class="ripple-btn" onclick="switchPage('surprise-page', 'dashboard')">BACK</button>
+        </div>
+    </div>
+    
+    <div id="final-msg-page" class="screen hidden">
+        <div class="glass-card">
+            <div class="couple-container">
+                <div class="person"></div>
+                <div class="person"></div>
+            </div>
+            <h2 class="premium-heading">Happy Birthday!</h2>
+            <p style="color:white; margin-bottom: 20px;">You are my home and my heart forever, Naiyma.</p>
+            <button class="ripple-btn" onclick="location.reload()">RESTART</button>
+        </div>
+    </div>
+    
+    <div class="viewer" id="viewer" onclick="closeViewer()"><img id="viewer-img"></div>
+    
+    <script>
+        let visited = [false, false, false, false];
+        function playMusic() {
+            const audio = document.getElementById('bgMusic');
+            audio.play();
+            document.getElementById('start-overlay').classList.add('hidden');
+            document.getElementById('loader').classList.remove('hidden');
+            runLoader();
+        }
+        function runLoader() {
+            let p = 0;
+            let i = setInterval(function() {
+                p += 2;
+                document.getElementById('progress').style.width = p + '%';
+                if(p >= 100) { clearInterval(i); document.getElementById('loader').classList.add('hidden'); document.getElementById('page1').classList.remove('hidden'); }
+            }, 40);
+        }
+        function switchPage(c, n) { document.getElementById(c).classList.add('hidden'); setTimeout(function() { document.getElementById(n).classList.remove('hidden'); }, 500); }
+        function visit(index) { visited[index] = true; if (visited.every(function(val) { return val === true; })) { document.getElementById('next-btn').disabled = false; } }
+        const n1 = Math.floor(Math.random() * 10) + 1; const n2 = Math.floor(Math.random() * 10) + 1; document.getElementById('question').innerText = n1 + " + " + n2 + " = ?";
+        function checkMath() { if (document.getElementById('mathAns').value == (n1 + n2)) switchPage('page2', 'ask-page'); else alert("Incorrect!"); }
+        function moveNo() { const b = document.getElementById('no-btn'); b.style.top = Math.random() * 80 + 'vh'; b.style.left = Math.random() * 80 + 'vw'; }
+        function checkLogin() { if (document.getElementById('username').value == "Mank2307") switchPage('page3', 'dashboard'); else alert("Invalid!"); }
+        function openEnvelope() { document.getElementById('flap').style.transform = 'rotateX(180deg)'; const el = document.getElementById('letter-content'); el.style.opacity = '1'; el.style.transform = 'rotateX(0deg)'; el.style.top = '-160px'; el.innerText = "Hey my love, I love you so much my babe. Today is not your day, today is mine because today was the day you arrived to the earth and today is the day Allah swt given hope and best gift to me. Happiness is seeing you happy, you're the most beautiful girl to my eyes. You're my whole world, you're my peace of mind, you're my love of life which I can't express how deeply i love you. You made my day beautiful after your existence to my life my life became beautiful for the shake of Allah. I really don't want to loose you, I want you in my entire life till my last breath to be with me. All can be possible with you and your efforts. There may be some bad days happen in our life but it was the part of our life. Whatever happen between it was not for to let you go or break our relationship it was for us to make it stronger than before. Every fight make us to stay stronger than before, fights are temporary but love is forever. Whatever I did in past I will learn from my mistake and I have learned many thing so far. Now I will try more to be perfect for you. There is no relationship which is perfect everything need time to be perfect that's why I'm trying to be perfect and I will be that guy whome you can proudly say that you made the right choice by choosing me. Thank you for being part of my life, stay with me always, be mine always. Don't let anyone to get in our relationship. You're precious, you're my home. I can't bear loosing you, I only fear Allah that he can reunite and he can break so we need to always pray for it that Allah swt reunite us in this duniya and akhirat also. I love you so much my love, happiest birthday to you my girl. Yours forever, Moazzam."; }
+        function openViewer(src) { document.getElementById('viewer-img').src = src; document.getElementById('viewer').classList.add('active'); }
+        function closeViewer() { document.getElementById('viewer').classList.remove('active'); }
+        setInterval(function() {
+            const h = document.createElement('div'); h.className = 'heart'; h.innerHTML = '&#10084;'; h.style.left = Math.random() * 100 + 'vw'; document.body.appendChild(h);
+            const s = document.createElement('div'); s.className = 'sparkle'; s.style.left = Math.random() * 100 + 'vw'; document.body.appendChild(s);
+            setTimeout(function() { h.remove(); s.remove(); }, 6000);
+        }, 400);
+    </script>
+</body>
+</html>
